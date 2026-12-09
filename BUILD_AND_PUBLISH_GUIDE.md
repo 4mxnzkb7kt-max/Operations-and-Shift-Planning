@@ -54,3 +54,14 @@ npx cap open android
 4. Fill in the store listing information and screenshots.
 5. Choose your pricing and target countries.
 6. Click **Submit** for Samsung's QA review.
+
+---
+
+## 5. C34 sign-in check (web version on Vercel)
+Only people signed in to C34 can open the web app. `middleware.js` sends signed-out visitors to
+`https://c34ai.com/api/go/shift-planner`, which asks them to sign in and sends them back with a
+2-minute signed pass. The app then keeps its own 12-hour session cookie.
+
+Set `SHIFT_PLANNER_PASS_SECRET` (32+ random characters, Production, Sensitive) to the **same value**
+in this Vercel project and in the c34-website project. Without it the app shows "sign-in isn't set up yet".
+Run the checks with `npm test`.
