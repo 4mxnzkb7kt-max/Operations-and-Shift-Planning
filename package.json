@@ -1,0 +1,11 @@
+{
+  "name": "shift-planner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.0.0"
+  }
+}
